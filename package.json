@@ -1,0 +1,14 @@
+{
+  "name": "hms-medico-bug-investigation-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A read-only, evidence-led dashboard for the verified HMS Medico bug bounty finding.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/validate-release.js",
+    "test": "node --test"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

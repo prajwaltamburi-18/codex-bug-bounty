@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="An evidence-led, read-only investigation dashboard for the HMS Medico bug bounty challenge.">
+  <title>HMS Medico | Investigation dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to investigation</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Project navigation">
+      <a class="brand" href="#overview" aria-label="HMS Medico investigation home"><span class="brand-mark">HM</span><span>HMS Medico<small>Investigation</small></span></a>
+      <div class="rail-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-link active" href="#overview"><span aria-hidden="true">◫</span> Overview</a>
+        <a class="nav-link" href="#findings"><span aria-hidden="true">◉</span> Findings <span class="nav-count">01</span></a>
+        <a class="nav-link" href="#method"><span aria-hidden="true">⌁</span> Methodology</a>
+        <a class="nav-link" href="#documents"><span aria-hidden="true">▤</span> Documents</a>
+      </nav>
+      <div class="rail-bottom"><span class="status-dot"></span> Investigation complete<small>Read-only review · 15 Dec 2026</small></div>
+    </aside>
+
+    <main id="main">
+      <header class="topbar"><div class="crumb">Security research <span>/</span> HMS Medico</div><a class="external-link" href="https://hms-medico-77w5.vercel.app/" target="_blank" rel="noreferrer">Challenge application <span aria-hidden="true">↗</span></a></header>
+      <section class="hero" id="overview">
+        <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> INVESTIGATION DASHBOARD</div><h1>HMS Medico<br><span>Bug bounty review</span></h1><p>A read-only presentation of verified findings. This dashboard does not fix or replace the HMS Medico application.</p><div class="hero-meta"><span><b>◷</b> 15 December 2026</span><span><b>◈</b> Manual browser review</span><span><b>⌖</b> HMS Medico web app</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-center"><span>+</span><small>MEDICO</small></div><div class="float-card card-a"><span class="tiny-icon">✓</span><span>Evidence checked<small>Reproduced</small></span></div><div class="float-card card-b"><span class="severity-pill">LOW</span><span>Verified finding<small>Pharmacy</small></span></div></div>
+      </section>
+
+      <section class="stats" aria-label="Investigation summary">
+        <article class="stat-card"><span class="stat-label">VERIFIED FINDINGS</span><strong>01</strong><span class="stat-note"><i class="stat-dot"></i> Reproduced</span></article>
+        <article class="stat-card"><span class="stat-label">PAGES REVIEWED</span><strong>05</strong><span class="stat-note">Visible application areas</span></article>
+        <article class="stat-card"><span class="stat-label">APPLICATION CHANGES</span><strong>00</strong><span class="stat-note">Read-only investigation</span></article>
+        <article class="stat-card"><span class="stat-label">REPORT STATUS</span><strong class="status-text">Complete</strong><span class="stat-note">Evidence pack available</span></article>
+      </section>
+
+      <section class="section-head" id="findings"><div><div class="eyebrow">THE FINDINGS</div><h2>Verified issues</h2><p>Only reproducible observations are listed here.</p></div><span class="count-badge">1 verified</span></section>
+      <article class="finding-card" id="finding-card">
+        <div class="finding-top"><div class="finding-id">HMSM-001 <span class="verified"><i></i> VERIFIED</span></div><span class="severity">LOW SEVERITY</span></div>
+        <h3>Pharmacy inventory count mismatch</h3><p class="finding-summary">The unfiltered medication list presents two different totals for the same inventory.</p>
+        <div class="tags"><span>Pharmacy</span><span>Inventory list</span><span>Accessibility label</span></div>
+        <div class="compare-grid"><section class="compare expected"><div class="compare-title"><span>✓</span> EXPECTED BEHAVIOUR</div><p>The table item count and inventory footer report the same number of records for the same unfiltered list.</p></section><section class="compare actual"><div class="compare-title"><span>!</span> OBSERVED BEHAVIOUR</div><p>The table label reports <strong>“showing 0–500 of 887 items”</strong>, while the page footer reports <strong>“886 records.”</strong></p></section></div>
+        <div class="finding-lower"><section><h4>Reproduction steps</h4><ol><li>Open the HMS Medico challenge application.</li><li>Choose <b>Pharmacy</b> from the workspace navigation.</li><li>Leave Search and Category blank, keep All medications selected, and compare the table count with the footer.</li><li>Clear filters and repeat; the same totals appear.</li></ol></section><aside class="evidence-box"><h4>Evidence recorded</h4><div class="evidence-row"><span>Table accessibility label</span><b>887 items</b></div><div class="evidence-row"><span>Visible footer</span><b>886 records</b></div><div class="evidence-row"><span>Filtered control</span><b>1 row · 1 record</b></div><p class="evidence-note">The repository screenshot shows the written report, not the original Pharmacy page. The browser capture of the page itself was not retained as an image file.</p><a class="evidence-link" href="https://github.com/prajwaltamburi-18/codex-bug-bounty/blob/main/screenshot%20of%20report%20md.jpeg" target="_blank" rel="noreferrer">View existing report screenshot ↗</a></aside></div>
+        <div class="impact"><div><h4>Impact</h4><p>Low impact: conflicting catalog totals can mislead staff and screen-reader users checking inventory size.</p></div><div><h4>Suggested follow-up</h4><p>Use one filtered inventory count for both the table label and footer, then check unfiltered, filtered, and empty results.</p></div></div>
+        <div class="finding-foot"><span>Reproduced on the default list and after clearing filters</span><a href="https://hms-medico-77w5.vercel.app/" target="_blank" rel="noreferrer">Open challenge app ↗</a></div>
+      </article>
+
+      <section class="section-head method-head" id="method"><div><div class="eyebrow">HOW THIS WAS REVIEWED</div><h2>Method &amp; scope</h2><p>Transparent boundaries help keep the conclusions useful.</p></div></section>
+      <section class="method-grid"><article class="method-card"><div class="method-icon">⌕</div><h3>Manual, read-only review</h3><p>Visible page navigation, accessibility snapshots, filters, and browser screenshots were used to inspect the app. No records were changed.</p><div class="method-tags"><span>Overview</span><span>Appointments</span><span>Laboratory</span><span>Pharmacy</span><span>Service status</span></div></article><article class="method-card limits"><div class="method-icon">◇</div><h3>Scope &amp; limitations</h3><p>Patient details, care team, medical records, and billing details were not reviewed. No source inspection, direct API probing, or automated scanner was used.</p><p class="quiet">The backend cause of the count mismatch was not established. Synthetic-looking values were excluded as unverified.</p></article></section>
+
+      <section class="documents" id="documents"><div><div class="eyebrow">PROJECT FILES</div><h2>Investigation documents</h2><p>Download or read the source report and conversation evidence record.</p></div><div class="doc-links"><a class="doc-link" href="docs/report.md" download><span class="doc-icon">MD</span><span><b>Investigation report</b><small>Verified finding and reproduction notes</small></span><span class="download">↓</span></a><a class="doc-link" href="docs/codex_evidence_pack.md" download><span class="doc-icon">MD</span><span><b>Codex evidence pack</b><small>Available conversation and work record</small></span><span class="download">↓</span></a></div></section>
+      <footer><span>HMS Medico Bug Bounty Challenge</span><span>Evidence-led · Read-only · Prepared 15 Dec 2026</span></footer>
+    </main>
+  </div>
+</body>
+</html>
