@@ -1,0 +1,58 @@
+{
+  "project": {
+    "name": "HMS Medico Bug Investigation",
+    "subtitle": "A read-only, evidence-led investigation dashboard",
+    "target": "https://hms-medico-77w5.vercel.app/",
+    "sessionDate": "2026-12-15",
+    "verifiedFindingCount": 1,
+    "pagesReviewed": 5,
+    "externalChanges": false
+  },
+  "findings": [
+    {
+      "id": "HMSM-001",
+      "title": "Pharmacy inventory count mismatch",
+      "status": "Verified",
+      "severity": "Low",
+      "affectedPage": "Pharmacy",
+      "route": "/#pharmacy",
+      "summary": "The unfiltered medication list presents two different totals for the same inventory.",
+      "steps": [
+        "Open HMS Medico at https://hms-medico-77w5.vercel.app/.",
+        "Open Pharmacy from the workspace navigation.",
+        "Leave Search and Category blank, keep All medications selected, and compare the table count with the footer.",
+        "Clear filters and repeat; the same totals appear."
+      ],
+      "expected": "The table item count and inventory footer report the same number of records for the same unfiltered list.",
+      "actual": "The table accessibility label reports \"showing 0–500 of 887 items\" while the page footer reports \"886 records\".",
+      "verification": "Reproduced on the default list and again after clearing filters. As a control, searching for one medication returned one row and a \"1 record\" footer.",
+      "evidence": {
+        "tableLabel": "showing 0-500 of 887 items",
+        "footer": "886 records",
+        "filteredControl": "1 row; 1 record",
+        "screenshotStatus": "The repository includes a screenshot of the written report, not the original Pharmacy page capture; no image file of the page itself was retained."
+      },
+      "impact": "Low. Conflicting catalog totals can mislead staff and screen-reader users checking inventory size.",
+      "recommendations": [
+        "Derive the table label and footer from the same filtered inventory count.",
+        "Add a regression check that compares both totals for unfiltered, filtered, and empty result sets.",
+        "Keep the accessible table label synchronized with the visible result summary."
+      ]
+    }
+  ],
+  "methodology": {
+    "approach": "Manual, read-only inspection through the Codex browser interface using visible page navigation, accessibility snapshots, filters, and screenshots.",
+    "pagesReviewed": ["Overview", "Appointments", "Laboratory", "Pharmacy", "Service status"],
+    "notReviewed": ["Patients", "Care team", "Medical records", "Billing details"],
+    "boundaries": [
+      "No patient detail pages were opened.",
+      "No medication, appointment, payment, or billing data was changed.",
+      "No source code, direct API probing, or automated scanner was used.",
+      "Unusual values that appeared tied to synthetic test fixtures were excluded as unverified application bugs."
+    ],
+    "limitations": [
+      "The browser screenshots were not saved as separate image files.",
+      "The backend cause of the count mismatch was not established."
+    ]
+  }
+}
